@@ -1,0 +1,13 @@
+# Copy to .env.local for local testing (never commit it).
+# In production, set these in Vercel > Settings > Environment Variables.
+GROQ_API_KEY=gsk_your_key_here
+# llama-3.3-70b-versatile was retired by Groq on 2026-08-16. Confirm current models at console.groq.com/docs/models
+GROQ_MODEL=openai/gpt-oss-120b
+
+# Optional: rate limit (defaults: 15 requests per IP per 60 seconds)
+RATE_LIMIT_MAX=15
+RATE_LIMIT_WINDOW_SECONDS=60
+
+# Recommended in production: shared rate-limit store (free tier at upstash.com > Redis > REST API)
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=

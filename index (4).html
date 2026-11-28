@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CareReady</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--ink:#16302b;--mute:#52665f;--pri:#0b6e5f;--priInk:#fff;--soft:#dff1ec;--line:#cfdad6;--warn:#b45309;--warnbg:#fdf0dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b18;--card:#172823;--ink:#eaf5f2;--mute:#a4bbb4;--pri:#4cc9b0;--priInk:#06231d;--soft:#1e3a33;--line:#2c4a42;--warn:#f4b860;--warnbg:#3a2d17}}
+:root[data-theme="dark"]{--bg:#0f1b18;--card:#172823;--ink:#eaf5f2;--mute:#a4bbb4;--pri:#4cc9b0;--priInk:#06231d;--soft:#1e3a33;--line:#2c4a42;--warn:#f4b860;--warnbg:#3a2d17}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
+body.big{font-size:21px}
+#app{width:100%;max-width:430px;height:100%;display:flex;flex-direction:column;background:var(--bg)}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--pri);color:var(--priInk)}
+header h1{font-size:1.2em;margin:0}
+header button{background:transparent;border:2px solid currentColor;color:inherit;border-radius:10px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
+main{flex:1;overflow-y:auto;padding:16px 16px 24px}
+h2{font-size:1.3em;margin:4px 0 4px}h3{font-size:1.05em;margin:18px 0 8px}
+p.hint{color:var(--mute);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.hero{background:var(--pri);color:var(--priInk);border:0}
+.hero small{opacity:.9}
+.row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+.btn{background:var(--pri);color:var(--priInk);border:0;border-radius:12px;padding:14px 18px;font-weight:700;width:100%;min-height:52px;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.sm{width:auto;min-height:44px;padding:10px 16px}
+input,select,textarea{width:100%;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;min-height:50px;margin-bottom:8px}
+textarea{min-height:110px}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+label.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+label.chk input{width:28px;height:28px;min-height:0;margin:0;flex:none;accent-color:var(--pri)}
+.done{text-decoration:line-through;color:var(--mute)}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.8em;font-weight:700;background:var(--soft)}
+.tag.w{background:var(--warnbg);color:var(--warn)}
+.x{background:none;border:0;color:var(--mute);font-size:.85em;text-decoration:underline;cursor:pointer;min-height:44px}
+.bar{height:12px;background:var(--soft);border-radius:9px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--pri)}
+.step{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px;cursor:pointer;min-height:60px}
+.dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-weight:700}
+.dot.on{background:var(--pri);color:var(--priInk);border-color:var(--pri)}
+pre{white-space:pre-wrap;font:inherit;margin:0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line)}
+nav button{background:none;border:0;padding:8px 2px;min-height:64px;font-size:.72em;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button span{font-size:1.7em;line-height:1}
+nav button.on{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none}
+#toast.show{opacity:1}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.seg button{border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:52px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--pri);color:var(--priInk);border-color:var(--pri)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.two button.on{background:var(--pri);color:var(--priInk);border-color:var(--pri)}
+.two .btn.alt.on.w{background:var(--warn);color:var(--bg);border-color:var(--warn)}
+.sec{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.sec h3{margin:0 0 6px}
+.foot{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:16px}
+.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;cursor:pointer;min-height:44px;width:100%;margin-top:16px}
+/* ---- CareReady AI ---- */
+main.chat{display:flex;flex-direction:column;overflow-y:auto}
+.msgs{flex:1;min-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px;margin-bottom:8px}
+.ab{max-width:88%;padding:10px 14px;border-radius:16px;overflow-wrap:anywhere;white-space:pre-wrap}
+.ab .as{display:block;font-size:.75em;font-weight:700;margin-bottom:2px}
+.ab.u{align-self:flex-end;background:var(--pri);color:var(--priInk);border-bottom-right-radius:4px}
+.ab.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.chip{text-align:left;background:var(--card);border:2px solid var(--pri);border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600;width:100%}
+.aiwarn{background:var(--warnbg);color:var(--ink);border-left:4px solid var(--warn);border-radius:8px;padding:8px 12px;font-size:.85em;margin:0 0 10px}
+.aierr{background:var(--warnbg);color:var(--ink);border:2px solid var(--warn);border-radius:12px;padding:10px 14px}
+.aiform{display:flex;gap:8px;align-items:flex-end;position:sticky;bottom:0;background:var(--bg);padding:6px 0 2px}
+.aiin{flex:1;min-width:0;display:flex;flex-direction:column}
+.aiform textarea{width:100%;min-height:52px;height:52px;margin:0;resize:none}
+.cnt{font-size:.75em;color:var(--mute);text-align:right;min-height:1.2em}
+.emg{background:var(--warnbg);color:var(--ink);border:2px solid var(--warn);border-radius:12px;padding:10px 14px;margin:0 0 10px;font-weight:600}
+.aierr .btn{margin-top:8px}
+.aiform .btn{min-height:52px}
+.dots{display:inline-flex;gap:4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--pri);animation:bn 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bn{0%,80%,100%{transform:scale(.6);opacity:.5}40%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.dots i{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:disabled{opacity:.5;cursor:not-allowed}
+</style></head><body>
+<div id="app"><header><h1>💚 CareReady</h1><button id="sz" aria-label="Toggle larger text">A+</button></header>
+<main id="main"></main>
+<nav id="nav"></nav></div><div id="toast" role="status"></div>
+<script>
+const APPT={d:'Thursday, Dec 3 · 10:30 AM',who:'Dr. Maya Patel · Primary Care',where:'Riverside Health Clinic, 2nd floor'};
+const STEPS=['Symptoms & Concerns','Questions for Provider','Medication Review','Visit Preparation Summary'];
+const D=()=>({tab:'home',step:1,sev:'Mild',editQ:-1,
+symptoms:[{t:'Headaches in the afternoon',sev:'Moderate',dur:'2+ weeks',more:'Worse after screen time. Water helps a little.'},{t:'Feeling tired after meals',sev:'Mild',dur:'A month or more',more:''}],
+questions:['Could my headaches be related to my blood pressure medicine?','Do I need any blood tests?'],
+meds:[{n:'Lisinopril',d:'10 mg',w:'Morning',st:''},{n:'Metformin',d:'500 mg',w:'With breakfast and dinner',st:''},{n:'Vitamin D',d:'1000 IU',w:'Morning',st:''}],
+notes:[],tasks:[]});
+let S=D();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const val=id=>($(id)?$(id).value.trim():'');
+const toast=m=>{const t=$('toast');t.textContent=m;t.className='show';clearTimeout(toast.k);toast.k=setTimeout(()=>t.className='',2000)};
+const stTxt={ok:'✓ Correct',disc:'⚠ Discuss with provider','':'Not reviewed yet'};
+function summaryText(){
+ return `CareReady Visit Preparation Summary\n${APPT.d}\n${APPT.who}\n${APPT.where}\n\nSYMPTOMS & CONCERNS\n`+
+ (S.symptoms.map(x=>`• ${x.t} (${x.sev}, ${x.dur})${x.more?' – '+x.more:''}`).join('\n')||'• None added')+
+ '\n\nQUESTIONS FOR PROVIDER\n'+(S.questions.map((q,i)=>`${i+1}. ${q}`).join('\n')||'• None added')+
+ '\n\nMEDICATIONS\n'+S.meds.map(m=>`• ${m.n} ${m.d} (${m.w}) – ${stTxt[m.st]}`).join('\n')}
+const nav=()=>S.tab==='home'?'home':S.tab==='ai'?'':S.tab==='after'?'after':S.step===4?'sum':'prep';
+const V={
+home(){const done=[S.symptoms.length>0,S.questions.length>0,S.meds.every(m=>m.st),false];
+ return `<div class="card hero"><small>UPCOMING APPOINTMENT</small><h2>${APPT.d}</h2><div>${APPT.who}</div><small>${APPT.where}</small></div>
+ <button class="btn" data-act="start" style="font-size:1.15em;min-height:64px">📝 Prepare for Visit</button>
+ <p class="hint" style="margin-top:12px">We'll guide you through 4 short steps: symptoms, questions, medications, and a summary to bring with you.</p>
+ <button class="btn alt" data-act="openAI" style="min-height:56px;margin-bottom:12px"><span aria-hidden="true">💬</span> Ask CareReady AI</button>
+ <div class="card"><b>Visit already happened?</b><p class="hint" style="margin:4px 0 10px">Record what your provider told you and track follow-ups.</p><button class="btn alt" data-go="after">Open After-Visit</button></div>
+ <button class="lnk" data-act="reset">Reset demo data</button>`},
+wiz(){const s=S.step;let b=`<div class="row sp"><b>Step ${s} of 4</b><span style="color:var(--mute)">${STEPS[s-1]}</span></div><div class="bar"><i style="width:${s*25}%"></i></div><h2>${STEPS[s-1]}</h2>`;
+ if(s===1){b+=`<p class="hint">Tell us what is bothering you.</p>`+S.symptoms.map((x,i)=>`<div class="card"><b>${esc(x.t)}</b><div style="margin:6px 0"><span class="tag ${x.sev==='Severe'?'w':''}">${x.sev}</span> <span class="tag">${esc(x.dur)}</span></div>${x.more?`<div style="color:var(--mute)">${esc(x.more)}</div>`:''}<button class="x" data-del="symptoms" data-i="${i}">Remove</button></div>`).join('')+
+ `<div class="card"><label for="st"><b>Symptom or concern</b></label><input id="st" placeholder="e.g. dizzy when I stand up"><b>Severity</b><div class="seg" style="margin-top:6px">${['Mild','Moderate','Severe'].map(v=>`<button data-sev="${v}" class="${S.sev===v?'on':''}">${v}</button>`).join('')}</div>
+ <label for="sd"><b>How long?</b></label><select id="sd"><option>Less than a day</option><option>1–3 days</option><option>About a week</option><option selected>2+ weeks</option><option>A month or more</option></select>
+ <label for="sm"><b>Additional details</b></label><textarea id="sm" placeholder="When does it happen? What makes it better or worse?"></textarea><button class="btn" data-act="addSym">Add symptom</button></div>`}
+ if(s===2){b+=`<p class="hint">Write what you want to ask so you don't forget.</p>`+S.questions.map((q,i)=>S.editQ===i?`<div class="card"><input id="eq" value="${esc(q)}" aria-label="Edit question"><div class="two"><button class="btn sm" data-act="saveQ" data-i="${i}">Save</button><button class="btn alt sm" data-act="cancelQ">Cancel</button></div></div>`:
+ `<div class="card"><b>${i+1}. ${esc(q)}</b><div class="two"><button class="btn alt sm" data-act="editQ" data-i="${i}">✏️ Edit</button><button class="btn alt sm" data-del="questions" data-i="${i}">🗑 Remove</button></div></div>`).join('')+
+ `<div class="card"><label for="qt"><b>New question</b></label><textarea id="qt" placeholder="Type your question here"></textarea><button class="btn" data-act="addQ">Add question</button></div>`}
+ if(s===3){const n=S.meds.filter(m=>m.st).length;b+=`<p class="hint">For each medicine, confirm it is correct or flag it to discuss. ${n} of ${S.meds.length} reviewed.</p>`+S.meds.map((m,i)=>`<div class="card"><b>${esc(m.n)}</b> · ${esc(m.d)}<div style="color:var(--mute)">${esc(m.w)}</div><div class="two"><button class="btn alt sm ${m.st==='ok'?'on':''}" data-med="${i}:ok">✓ Correct</button><button class="btn alt sm w ${m.st==='disc'?'on':''}" data-med="${i}:disc">⚠ Discuss</button></div></div>`).join('')}
+ if(s===4){b+=`<div class="card hero"><small>APPOINTMENT</small><h3 style="margin:2px 0">${APPT.d}</h3><div>${APPT.who}</div><small>${APPT.where}</small></div><div class="card">
+ <div class="sec" style="border:0;margin:0;padding:0"><h3>Symptoms &amp; Concerns</h3>${S.symptoms.map(x=>`<p style="margin:0 0 8px"><b>${esc(x.t)}</b><br><span class="tag ${x.sev==='Severe'?'w':''}">${x.sev}</span> <span class="tag">${esc(x.dur)}</span>${x.more?`<br>${esc(x.more)}`:''}</p>`).join('')||'<p class="hint">None added</p>'}</div>
+ <div class="sec"><h3>Questions for Provider</h3>${S.questions.map((q,i)=>`<p style="margin:0 0 6px">${i+1}. ${esc(q)}</p>`).join('')||'<p class="hint">None added</p>'}</div>
+ <div class="sec"><h3>Medications</h3>${S.meds.map(m=>`<p style="margin:0 0 8px"><b>${esc(m.n)}</b> ${esc(m.d)}<br><span class="tag ${m.st==='disc'?'w':''}">${stTxt[m.st]}</span></p>`).join('')}</div></div>
+ <div class="two"><button class="btn" data-act="copy">Copy</button><button class="btn alt" data-act="print">Print</button></div>`}
+ const last=s===4;
+ return b+`<div class="foot"><button class="btn alt" data-act="back">← Back</button><button class="btn" data-act="${last?'finish':'next'}">${last?'Done – go to After-Visit':'Next →'}</button></div>`},
+ai(){return `<div class="row sp"><button class="btn alt sm" data-go="home">← Back</button><button class="btn alt sm" id="ai-clear" data-act="aiClear">Clear conversation</button></div>
+ <h2 id="ai-h" tabindex="-1" style="margin-top:12px">Welcome to CareReady AI</h2>
+ <p class="hint" style="margin-bottom:8px">I can explain general health topics, help you prepare questions for appointments, explain medical terms, share preventive care tips, and put healthcare instructions into plain language.</p>
+ <p class="aiwarn" role="note">Educational information only, not medical advice or diagnosis. For personal medical concerns, contact a healthcare professional. In an emergency, call 911. Please don't enter personal identifying details.</p>
+ <div id="ai-emg"></div>
+ <div id="msgs" class="msgs" tabindex="0" aria-label="Conversation with CareReady AI"></div>
+ <div id="ai-live" class="sr" role="status" aria-live="polite"></div>
+ <form id="ai-form" class="aiform"><label for="ai-in" class="sr">Type your health question</label><div class="aiin"><textarea id="ai-in" maxlength="1000" placeholder="Type a health-related question..."></textarea><div id="ai-count" class="cnt" aria-hidden="true"></div></div><button class="btn sm" id="ai-send" type="submit">Send</button></form>`},
+after(){return `<h2>After-Visit</h2><p class="hint">Record what your provider told you and what you need to do next.</p>
+ <div class="card"><label for="nt"><b>Provider instructions</b></label><textarea id="nt" placeholder="e.g. Check blood pressure every morning. Drink more water."></textarea><button class="btn" data-act="addNote">Save instructions</button></div>`+
+ S.notes.map((x,i)=>`<div class="card"><small style="color:var(--mute)">Saved ${esc(x.d)}</small><div style="white-space:pre-wrap">${esc(x.t)}</div><button class="x" data-del="notes" data-i="${i}">Remove</button></div>`).join('')+
+ `<h3>Follow-up tasks</h3>`+(S.tasks.length?'':'<p class="hint">No tasks yet. Add one below.</p>')+
+ S.tasks.map((x,i)=>`<div class="card"><label class="chk"><input type="checkbox" data-task="${i}" ${x.done?'checked':''}><span class="${x.done?'done':''}">${esc(x.t)}${x.due?`<br><span class="tag ${x.done?'':'w'}">Due ${esc(x.due)}</span>`:''}</span></label><button class="x" data-del="tasks" data-i="${i}">Remove</button></div>`).join('')+
+ `<div class="card"><label for="tt"><b>New follow-up task</b></label><input id="tt" placeholder="e.g. Schedule blood test"><label for="td"><b>Due date (optional)</b></label><input id="td" type="date"><button class="btn" data-act="addTask">Add task</button></div>`}
+};
+function draw(){$('main').className=S.tab==='ai'?'chat':'';$('main').innerHTML=V[S.tab==='wizard'?'wiz':S.tab]();if(S.tab==='ai')aiMount();const n=nav();
+ $('nav').innerHTML=[['home','🏠','Home'],['prep','📝','Prepare'],['sum','📋','Summary'],['after','✅','After-Visit']].map(t=>`<button class="${n===t[0]?'on':''}" data-go="${t[0]}" ${n===t[0]?'aria-current="page"':''}><span>${t[1]}</span>${t[2]}</button>`).join('')}
+const go=(t,step)=>{S.tab=t;if(step)S.step=step;S.editQ=-1;draw();$('main').scrollTop=0};
+const A={
+ start(){go('wizard',1)},
+ next(){go('wizard',S.step+1)},
+ back(){S.step===1?go('home'):go('wizard',S.step-1)},
+ finish(){go('after');toast('Visit prepared. Good luck!')},
+ reset(){S=D();draw();toast('Demo reset')},
+ addSym(){const t=val('st');if(!t)return toast('Please type your symptom');S.symptoms.push({t,sev:S.sev,dur:$('sd').value,more:val('sm')});S.sev='Mild';draw();toast('Symptom added')},
+ addQ(){const t=val('qt');if(!t)return toast('Please type your question');S.questions.push(t);draw();toast('Question added')},
+ editQ(i){S.editQ=+i;draw();$('eq').focus()},
+ saveQ(i){const t=val('eq');if(!t)return toast('Question cannot be empty');S.questions[+i]=t;S.editQ=-1;draw();toast('Question updated')},
+ cancelQ(){S.editQ=-1;draw()},
+ copy(){try{navigator.clipboard.writeText(summaryText()).then(()=>toast('Summary copied'),()=>toast('Press and hold the text to copy'))}catch(e){toast('Press and hold the text to copy')}},
+ print(){toast('Opening print…');setTimeout(()=>window.print(),400)},
+ addNote(){const t=val('nt');if(!t)return toast('Please type the instructions');S.notes.unshift({t,d:new Date().toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})});draw();toast('Instructions saved')},
+ addTask(){const t=val('tt');if(!t)return toast('Please type a task');const d=val('td');S.tasks.push({t,due:d?new Date(d+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}):'',done:false});draw();toast('Task added')},
+ openAI(){go('ai')},
+ aiClear(){if(AI.busy)return;AI.msgs=[];AI.emg=false;AI.last='';renderMsgs();aiSync();live('Conversation cleared');const t=$('ai-in');if(t)t.focus()},
+ aiChip(i){aiSend(AISUG[+i])},
+ aiRetry(){const t=$('ai-in');if(t)t.value='';aiSend(AI.last)}};
+/* ---- CareReady AI ---- */
+const AI={msgs:[],busy:false,emg:false,last:''};
+const EMG=/chest (pain|pressure|tightness)|can'?t breathe|cannot breathe|trouble breathing|difficulty breathing|short(ness)? of breath|face (is )?droop|slurred speech|stroke|severe bleeding|won'?t stop bleeding|overdos|poison|unconscious|passed out|seizure|anaphyla|throat (is )?closing|suicid|kill myself|end my life|want to die|hurt myself|self[- ]?harm/i;
+const fmt=t=>esc(t).replace(/^#{1,6}\s+/gm,'').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^[-*]\s+/gm,'• ').replace(/\*(?=\S)/g,'').replace(/`/g,'');
+const AISUG=['How do I prepare questions for my next appointment?','What does "hypertension" mean?','What preventive screenings are common for adults?'];
+const live=t=>{const l=$('ai-live');if(l)l.textContent=t};
+function renderMsgs(err){const box=$('msgs');if(!box)return;let h='';
+ if(!AI.msgs.length&&!AI.busy)h+='<b>Try asking:</b>'+AISUG.map((q,i)=>`<button type="button" class="chip" data-act="aiChip" data-i="${i}">${esc(q)}</button>`).join('');
+ h+=AI.msgs.map(m=>`<div class="ab ${m.role==='user'?'u':'a'}"><span class="as">${m.role==='user'?'You':'CareReady AI'}</span>${m.role==='user'?esc(m.content):fmt(m.content)}</div>`).join('');
+ if(AI.busy)h+='<div class="ab a"><span class="as">CareReady AI</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>';
+ if(err)h+=`<div class="aierr" role="alert">${esc(err)}${AI.last?'<br><button type="button" class="btn alt sm" data-act="aiRetry">Try again</button>':''}</div>`;
+ box.innerHTML=h;box.scrollTop=box.scrollHeight}
+function aiSync(){const b=$('ai-send'),t=$('ai-in');if(!b||!t)return;b.disabled=AI.busy||!t.value.trim();b.textContent=AI.busy?'Sending…':'Send';const c=$('ai-clear');if(c)c.disabled=AI.busy||!AI.msgs.length;const n=$('ai-count');if(n)n.textContent=t.value.length>=800?t.value.length+' / 1000':'';const e=$('ai-emg');if(e)e.innerHTML=AI.emg?'<div class="emg" role="alert">If you or someone else may be having an emergency, call 911 now. For a mental health crisis in the US, call or text 988.</div>':''}
+function aiMount(){renderMsgs();aiSync();const h=$('ai-h');if(h)h.focus()}
+async function aiSend(text){const c=(text||'').trim();if(!c||AI.busy)return;
+ AI.msgs.push({role:'user',content:c});AI.last=c;if(EMG.test(c))AI.emg=true;AI.busy=true;const ta=$('ai-in');if(ta)ta.value='';
+ renderMsgs();aiSync();live('CareReady AI is typing');
+ try{
+  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:AI.msgs})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(r.status===404?'The AI service is not set up yet.':(d.error||'Something went wrong. Please try again.'));
+  AI.msgs.push({role:'assistant',content:d.reply});AI.busy=false;renderMsgs();live('CareReady AI replied: '+d.reply);
+ }catch(e){
+  AI.msgs.pop();AI.busy=false;
+  renderMsgs(e instanceof TypeError?'Could not reach the server. Check your internet connection and try again.':e.message);
+  const t=$('ai-in');if(t)t.value=c;
+ }
+ aiSync();const t2=$('ai-in');if(t2)t2.focus()}
+document.addEventListener('click',e=>{
+ const sv=e.target.closest('[data-sev]');if(sv){S.sev=sv.dataset.sev;document.querySelectorAll('[data-sev]').forEach(b=>b.classList.toggle('on',b===sv));return}
+ const md=e.target.closest('[data-med]');if(md){const[i,v]=md.dataset.med.split(':'),m=S.meds[+i];m.st=m.st===v?'':v;draw();toast(m.st==='ok'?m.n+' confirmed':m.st==='disc'?m.n+' flagged to discuss':'Cleared');return}
+ const dl=e.target.closest('[data-del]');if(dl){S[dl.dataset.del].splice(+dl.dataset.i,1);S.editQ=-1;draw();toast('Removed');return}
+ const g=e.target.closest('[data-go]');if(g){const t=g.dataset.go;t==='prep'?go('wizard',S.tab==='wizard'&&S.step<4?S.step:1):t==='sum'?go('wizard',4):go(t);return}
+ const a=e.target.closest('[data-act]');if(a)A[a.dataset.act](a.dataset.i)});
+document.addEventListener('change',e=>{const t=e.target.dataset.task;if(t==null)return;const k=S.tasks[+t];k.done=e.target.checked;draw();toast(k.done?'Task completed 🎉':'Task reopened')});
+$('sz').onclick=()=>{document.body.classList.toggle('big');$('sz').textContent=document.body.classList.contains('big')?'A−':'A+'};
+document.addEventListener('submit',e=>{if(e.target.id==='ai-form'){e.preventDefault();aiSend($('ai-in').value)}});
+document.addEventListener('keydown',e=>{if(e.target.id==='ai-in'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();aiSend(e.target.value)}});
+document.addEventListener('input',e=>{if(e.target.id==='ai-in')aiSync()});
+draw();
+</script></body></html>
